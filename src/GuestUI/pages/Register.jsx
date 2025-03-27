@@ -10,9 +10,7 @@ import { firestore } from '../../GlobalContext/firebaseConfig';
 const Register = () => {
 
     const { account_state, account_dispatch } = useContext(AccountContextVariable);
-
     // const navigate = useNavigate()
-
 
     // Username, Email, Password, Role, Joining while Registering
     const [email, setEmail] = useState('')
@@ -57,30 +55,23 @@ const Register = () => {
             role,
             joining
         };
-
         console.log("payload of Register", payload)
 
 
         // -------------------NOW WE WILL ADD THIS USER IN DATA WITH EMAIL AS DOCUMENT ID IN USERS COLLECTION
         try {
-
             const collectionRef = collection(firestore, "users");
-
             // NOW WE WILL CHECK EXISTENCE
             const emailDocRef = doc(collectionRef, email);
             const emailDocSnap = await getDoc(emailDocRef);
-
             // IF ALREADY EXISTS
             if (emailDocSnap.exists()) {
-
                 Swal.fire({
                                 title: 'Account Already Exists, Please Login to your account',
                                 text: "sorry ",
                                 icon: 'warning',
                                 confirmButtonText: 'Continue',
-                            });
-            } 
-            
+                            });            } 
             // NOW IF ACCOUNT DON'T ALREADY EXISTS, WE WILL CREATE NEW USER
             else {
                 await setDoc(emailDocRef,  payload );   //User creation 
@@ -98,21 +89,9 @@ const Register = () => {
                       joining: joining,
                       username:username,
                     });
-                  })
-
-
+                  })            }
+        } catch (error) {  // FIRST TRY CATCH FOR COLLECTION REFERNCE        
             }
-
-
-
-        } catch (error) {  // FIRST TRY CATCH FOR COLLECTION REFERNCE
-
-
-        }
-
-
-
-
 
         // fb
         // if (!isRegistering) {
@@ -166,16 +145,11 @@ const Register = () => {
     return (
         <>
 
-                <div className="Color_Light">
-                    <div className='container'>
-          <p className='pt-5 text-xl fw-bold text-center '>Register!</p>
-
-                    <div className="d-flex justify-content-center">
-                        <form
-                            onSubmit={RegisteringFunction}
-                            className=""
-                        >
-
+                <div className="halka_rang">
+                    <div className='container '>
+          <p className='pt-5 text-xl fw-bold text-center '>Please Register</p>
+                    <div className="d-flex justify-content-center bg-red-500">
+                        <form onSubmit={RegisteringFunction} className="medium_rang my-2 rounded-3xl px-3">
                             <div className="form-group">
                                 <label htmlFor="email" className='my-3'>Email</label>
                                 <input type="email" id="email" autoComplete='email' required className="form-control rounded" value={email} onChange={(e) => setEmail(e.target.value)} />
@@ -188,54 +162,25 @@ const Register = () => {
                                 {errors.username && <small className="text-danger">{errors.username}</small>}
                             </div>
 
-
-
                             <div className="form-group">
-                                <label className="text-sm text-gray-600 font-bold mt-3">
-                                    Password
-                                </label>
-                                <div>
-
-                                    <small className=''>* Should be atleast 8 characters:</small>
-                                </div>
-                                <input
-                                    // disabled={isRegistering}
-                                    type="password"
-                                    autoComplete='new-password'
-                                    required
+                                <label className="text-sm text-gray-600 font-bold mt-3">Password</label>
+                                <div><small className=''>* Should be atleast 8 characters:</small></div>
+                                <input type="password" autoComplete='new-password' required
                                     value={password} onChange={(e) => { setPassword(e.target.value) }}
-                                    className="w-full mt-2 px-3 py-2 text-gray-500 bg-transparent outline-none border focus:border-indigo-600 shadow-sm rounded-lg transition duration-300"
-                                />
+                                    className="w-full mt-2 px-3 py-2 text-gray-500 bg-transparent outline-none border focus:border-indigo-600 shadow-sm rounded-lg transition duration-300"/>
                                 {errors.Password && <small className="text-danger">{errors.Password}</small>}
 
                             </div>
 
                             <div>
-                                <label className="text-sm text-gray-600 font-bold mt-3">
-                                    Confirm Password
-                                </label>
-                                <input
-                                    // disabled={isRegistering}
-                                    type="password"
-                                    autoComplete='off'
-                                    required
+                                <label className="text-sm text-gray-600 font-bold mt-3">Confirm Password</label>
+                                <input type="password" autoComplete='off' required
                                     value={confirmPassword} onChange={(e) => { setconfirmPassword(e.target.value) }}
-                                    className="w-full mt-2 mb-5 px-3 py-2 text-gray-500 bg-transparent outline-none border focus:border-indigo-600 shadow-sm rounded-lg transition duration-300"
-                                />
+                                    className="w-full mt-2 mb-5 px-3 py-2 text-gray-500 bg-transparent outline-none border focus:border-indigo-600 shadow-sm rounded-lg transition duration-300" />
                             </div>
 
 
-
-                          
-
-
-                            <button
-                type="submit"
-                className='bg-amber-300 py-3'
-              >
-                Register
-                {/* {isSigningIn ? 'Logging In...' : 'Log In'} */}
-              </button>
+                            <button type="submit" className=' py-3'>Register {/* {isSigningIn ? 'Logging In...' : 'Log In'} */} </button>
                             <div className="text-sm text-center my-5">
                                 Already have an account? {'   '}
                                 <Link to={'/login'} className="text-center text-dark no-underline hover:underline font-bold">Login</Link>

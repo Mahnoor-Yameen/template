@@ -21,179 +21,131 @@ import './../../CSS/upernechy.css'
 
 const Insta = () => {
 
-    
-    
+  // --------------------------------------A
+  const A = [
+      {
+          name:"Hair Strand 1",
+          image:img1
+      },
+      {
+          name:"Hair Strand 2",
+          image:img2
+      }, {
+          name:"Hair Strand 3",
+          image:img3
+      }
+      ,
+       {
+          name:"Hair Strand 4",
+          image:img4
+      }
+  ]
+  // -----------------------------------B
+  const B = [
+    {
+        name:"",
+        image:img5
+    },
+    {
+        name:"",
+        image:img6
+    }, {
+        name:"",
+        image:img7
+    }
+    ,
+     {
+        name:"",
+        image:img8
+    }
+]
+
+ // -----------------------------------C
+ const C = [
+  {
+      name:"Modern",
+      image:img9
+  },
+  {
+      name:"Collection",
+      image:img10
+  }, {
+      name:"Straight",
+      image:img11
+  }
+  ,
+   {
+      name:"Curly",
+      image:img12
+  }
+]
+
+
+
+
       return (
 <>
 
-{/* strands */}
+{/* --------------------------------------------------A */}
 <div>
-<div >
   <hr />
-  <h1 className='text-center my-5 text-dark '>Hair Strands</h1>
-  </div>
-<Link to='/hairunit' className='text-decoration-none'>
-<section className="animal_section layout_padding">
-  <div className="container">
-    <div className="animal_container">
-     
-     
-      <div className="box b1">
-        <div className="img-box">
-          <img src={img1} alt="" />
-        </div>
-        <div className="detail-box">
-        <h5>Hair Strands 1</h5>
+  <h1 className='text-center my-5 text-dark font-mono'>Hair Strands</h1>
+  
 
-          
-        </div>
-      </div>
-      <div className="box b2">
-        <div className="img-box">
-          <img src={img2} alt="" />
-        </div>
-        <div className="detail-box">
-          <h5>Hair Strands 2</h5>
-        
-        </div>
-      </div>
-      <div className="box b1">
-        <div className="img-box">
-          <img src={img3} alt="" />
-        </div>
-        <div className="detail-box">
-        <h5>Hair Strands 3</h5>
-
-         
-        </div>
-      </div>
-      <div className="box b2">
-        <div className="img-box">
-          <img src={img4} alt="" />
-        </div>
-        <div className="detail-box">
-        <h5>Hair Strands 4</h5>
-
-         
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-</Link>
+<div className="flex container animal_section "  >
+                 {A.map((value,index)=>
+                    <div className="container bg-cover animal_container" key={index}>  
+                        <Link className='text-decoration-none' to={`/hairunit`}>
+                        <div className= {`box flex ${index % 2 === 0 ? 'b1' : 'b2'}`}>
+                              <div className="img-box rounded-3xl overflow-hidden"><img src={value.image} alt="" className='img-fluid rounded-3xl min-w-64 max-w-64 min-h-64 max-h-64' /></div>
+                                   <div className='mt-4 text-black font-bold text-lg'>{value.name}</div>
+                                <span className='text-black'>Buy Now</span> 
+                        </div>
+                        </Link>
+                    </div>)}
+                </div>
 </div>
 
 
-{/* styling */}
-<div>
-
- 
+{/*---------------------------------------------------- styling  B */}
 <div>
   <hr />
-  <h2 className='text-center my-5'> Our Hair Styling</h2>
-  </div>
-  <Link to='/hairdresser' className='text-decoration-none' >
-<section className="animal_section layout_padding">
-  <div className="container">
-    <div className="animal_container">
-     
-     
-      <div className="box b1">
-        <div className="img-box">
-          <img src={img5} alt="" />
-        </div>
-        <div className="detail-box">
-          {/* <h5>Cute Dog</h5> */}
-          
-        </div>
-      </div>
-      <div className="box b2">
-        <div className="img-box">
-          <img src={img6} alt="" />
-        </div>
-        <div className="detail-box">
-          {/* <h5>Birds</h5> */}
-        
-        </div>
-      </div>
-      <div className="box b1">
-        <div className="img-box">
-          <img src={img7} alt="" />
-        </div>
-        <div className="detail-box">
-          {/* <h5>Fish</h5> */}
-         
-        </div>
-      </div>
-      <div className="box b2">
-        <div className="img-box">
-          <img src={img8} alt="" />
-        </div>
-        <div className="detail-box">
-          {/* <h5>Cat Bite</h5> */}
-         
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-</Link>
+  <h1 className='text-center my-5 text-dark font-mono'>Our Hair Styling</h1>
+  
 
+<div className="flex container animal_section layout_padding"  >
+                 {B.map((value,index)=>
+                    <div className="container bg-cover animal_container" key={index}>  
+                        <Link className='text-decoration-none' to={`/hairunit`}>
+                        <div className= {`box flex ${index % 2 === 0 ? 'b1' : 'b2'}`}>
+                              <div className="img-box rounded-3xl overflow-hidden"><img src={value.image} alt="" className='img-fluid rounded-3xl min-w-64 max-w-64 min-h-64 max-h-64' /></div>
+                                   <div className='mt-4 text-black font-bold text-lg'>{value.name}</div>
+                                <span className='text-black'>Buy Now</span> 
+                        </div>
+                        </Link>
+                    </div>)}
+                </div>
 </div>
 
-{/* wigs */}
-<div>
+
+{/*----------------------------------------------- wigs  C */}
 <div>
   <hr />
-  <h2 className='text-center my-5'> Our Wigs</h2>
-  </div>
-  <Link to='/hairunit' className='text-decoration-none'>
-<section className="animal_section layout_padding">
-  <div className="container">
-    <div className="animal_container">
-     
-     
-      <div className="box b1">
-        <div className="img-box">
-          <img src={img9} alt="" />
-        </div>
-        <div className="detail-box">
-          <h5>Modern</h5>
-          
-        </div>
-      </div>
-      <div className="box b2">
-        <div className="img-box">
-          <img src={img10} alt="" />
-        </div>
-        <div className="detail-box">
-          <h5>Collection</h5>
-        
-        </div>
-      </div>
-      <div className="box b1">
-        <div className="img-box">
-          <img src={img11} alt="" />
-        </div>
-        <div className="detail-box">
-          <h5>Straight</h5>
-         
-        </div>
-      </div>
-      <div className="box b2">
-        <div className="img-box">
-          <img src={img12} alt="" />
-        </div>
-        <div className="detail-box">
-          <h5>Curly</h5>
-         
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-</Link>
+  <h1 className='text-center my-5 text-dark font-mono'>Our Wigs</h1>
+  
 
+<div className="flex container animal_section layout_padding"  >
+                 {C.map((value,index)=>
+                    <div className="container bg-cover animal_container" key={index}>  
+                        <Link className='text-decoration-none' to={`/hairunit`}>
+                        <div className= {`box flex ${index % 2 === 0 ? 'b1' : 'b2'}`}>
+                              <div className="img-box rounded-3xl overflow-hidden"><img src={value.image} alt="" className='img-fluid rounded-3xl min-w-64 max-w-64 min-h-64 max-h-64' /></div>
+                                   <div className='mt-4 text-black font-bold text-lg'>{value.name}</div>
+                                <span className='text-black'>Buy Now</span> 
+                        </div>
+                        </Link>
+                    </div>)}
+                </div>
 </div>
 
 

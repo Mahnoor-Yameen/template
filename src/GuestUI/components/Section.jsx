@@ -4,7 +4,6 @@ import Button from 'react-bootstrap/Button';
 import Modal from 'react-bootstrap/Modal';
 import { CartContextVariable } from './../../GlobalContext/CartContext';   //likhna baki
 import Swal from 'sweetalert2';
-import './../../CSS/calender.css'
 import { collection, getDocs } from "firebase/firestore";
 import {  firestore } from "../../GlobalContext/firebaseConfig";
 import DatePicker from 'react-datepicker';

@@ -6,7 +6,6 @@ import { IoMdTime } from "react-icons/io";
 export default function LocOpeningHour() {
   return (
     <>
-<div style={{ backgroundColor: "#ffcd33" }}>
   <div className='container'>
     <div className="row mt-5 ml-2">
       {/* Location & Opening Hours */}
@@ -53,11 +52,10 @@ export default function LocOpeningHour() {
       </div>
       {/* Image */}
       <div className='col-md-6 col-sm-12 mt-3'>
-        <img className='img-fluid mb-2' src={img1} alt="" style={{ width: "100%", maxWidth: "100%" }} />
+        <img className='img-fluid mb-2 w-100 rounded-2xl' src={img1} alt=""  />
       </div>
     </div>
   </div>
-</div>
 
 
 

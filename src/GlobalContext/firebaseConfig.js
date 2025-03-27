@@ -1,17 +1,20 @@
 import { initializeApp } from "firebase/app";
 import { getFirestore } from "firebase/firestore";
+import { getStorage } from "firebase/storage";
 
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
-  apiKey: "AIzaSyDmlM1jCMphQ2WK-Yl652KOymIYE8eVXzM",
-  authDomain: "goldhair2-7a5ce.firebaseapp.com",
-  projectId: "goldhair2-7a5ce",
-  storageBucket: "goldhair2-7a5ce.appspot.com",
-  messagingSenderId: "887956572087",
-  appId: "1:887956572087:web:01eef6afe8b374c3828a32"
+  apiKey: "AIzaSyCg4e_gwf_UY5gofVrQydJoAXOkVtxb_6E",
+  authDomain: "furniture-4ca63.firebaseapp.com",
+  projectId: "furniture-4ca63",
+  storageBucket: "furniture-4ca63.appspot.com",
+  messagingSenderId: "789761944620",
+  appId: "1:789761944620:web:05da98209e654ec27af589"
 };
 
+// Initialize Firebase
 const app = initializeApp(firebaseConfig);
 const firestore = getFirestore(app);
-export { app, firestore };
+const storage=getStorage(app)   // for ADMIN category image, product image we will be using storage
+export { app, firestore, storage };

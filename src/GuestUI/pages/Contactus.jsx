@@ -1,5 +1,4 @@
 import React,{ useContext, useState, useEffect } from 'react'
-import './../../CSS/ContactUsForm.css'
 import { collection, getDocs, addDoc, setDoc, doc, updateDoc, arrayUnion, writeBatch, getDoc } from "firebase/firestore";
 import { firestore } from '../../GlobalContext/firebaseConfig';
 import Swal from 'sweetalert2'

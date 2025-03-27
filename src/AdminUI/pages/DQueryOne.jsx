@@ -21,20 +21,17 @@ export default function DQueryOne() {
             // Check if the document exists
             if (queryDocSnapshot.exists()) {
                 // If the document exists, set the Order state with its data
-                setQuery(queryDocSnapshot.data());
-
-            } else {
+                setQuery(queryDocSnapshot.data());} 
+            else {
                 // Handle the case when the document doesn't exist
                 console.log('Document does not exist.');
-            }
-        } catch (error) {
+            }}
+         catch (error) {
             // Handle any errors that occur during the process
-            console.error('Error getting document:', error);
-        }
+            console.error('Error getting document:', error);}
     };
-
     getQueryFromFirestore();
-}, [hollowfour]);
+}, []);
 
 console.log(Query)
 

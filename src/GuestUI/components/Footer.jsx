@@ -10,23 +10,16 @@ export default function Footer() {
 
   return (
     <>
-      <footer>
-
-
-
         {/* Hello world */}
-        <div
-          className="container-fluid text-dark  footer   " style={{ backgroundColor: "#ffcd33" }}
-        >
-          <hr />
+        <div className="container-fluid text-dark medium_rang py-5">
           <div className="container py-5">
-            <div className="row g-5">
+            <div className="row">
               <div className="col-lg-6 col-md-6">
                 <h3 className="text-dark mb-4">GOLD STUDIO</h3>
-                <p className="mb-2">
-                  <FaLocationDot style={{ fontSize: '20px', }} className=' ' />
-                  Unit 46, Vicarage Field, Ripple Road, Barking, England, IG11 8DG
-                </p>
+                <div className="mb-2 flex">
+                  <FaLocationDot size={20} />
+                  <span>Unit 46, Vicarage Field, Ripple Road, Barking, England, IG11 8DG</span>
+                </div>
                 <div className="d-flex pt-2"></div>
               </div>
 
@@ -34,39 +27,17 @@ export default function Footer() {
                 <div className="col-0 col-sm-0 col-md-3 col-lg-3 col-xl-3 d-none d-sm-none d-md-inline">
                   <h3>Support:</h3>
 
-
-
-
-
-                  <p>
-                    <Link
-                      className="text-decoration-none text-dark"
-                      to="/contactus"
-                    >
-                      {" "}
-                      Contact Us{" "}
-                    </Link>
-                  </p>
-                  <p>
-                    <Link
-                      className="text-decoration-none text-dark"
-                      to="/section"
-                    >
-                      {" "}
-                      Our Services{" "}
-                    </Link>
-                  </p>
-                  <p>
-                    <a
-                      className="text-decoration-none text-dark"
-                      target='_blank'
-                      href='https://www.instagram.com/gold_luxury_hair?igsh=MW04ZmQybXVkbWxseA=='
-                    >
-                      {" "}
-                      Our Social Media: <FaInstagram className="mx-2" style={{fontSize:"20px"}}/>{" "}
+                  <div>
+                    <Link className="text-decoration-none text-dark" to="/contactus">Contact Us</Link></div>
+                  <div>
+                    <Link className="text-decoration-none text-dark" to="/section">  Our Services</Link>
+                  </div>
+                  <div>
+                    <a className="text-decoration-none flex text-dark" target='_blank' href='https://www.instagram.com/gold_luxury_hair?igsh=MW04ZmQybXVkbWxseA=='>
+                      <span>Our Social Media:</span>
+                       <FaInstagram className="mx-2" size={20}/>
                     </a>
-                  </p>
-
+                  </div>
                 </div>
               </div>
             </div>
@@ -81,16 +52,6 @@ export default function Footer() {
             </div>
           </div>
         </div>
-
-
-
-      </footer>
-
-
-
-
-
-
     </>
   )
 }

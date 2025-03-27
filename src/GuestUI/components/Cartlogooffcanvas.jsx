@@ -33,7 +33,7 @@ export default function Cartlogooffcanvas() {
   
   return (
     <>
-    <button className='btn position-relative btn-dark mx-2' onClick={handleShow}><FaShoppingCart style={{fontSize:"25px"}}/>
+    <button className=' position-relative rounded-full p-1 mx-2' onClick={handleShow}><FaShoppingCart size={25}/>
     <span className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">{cart_state.cart.length}</span>
     </button>
 

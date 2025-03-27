@@ -7,7 +7,6 @@ import Swal from 'sweetalert2';
 import img5 from "./../../IMAGES/AboutUsImages/o.jpeg"
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
-import './../../CSS/calender.css'
 import { collection, getDocs } from "firebase/firestore";
 import {  firestore } from "../../GlobalContext/firebaseConfig";
 

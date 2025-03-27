@@ -3,7 +3,6 @@ import HeaderSection from '../components/AboutUs'
 import CarouselSection from "./../components/CarouselSection"
 import CategorySection from '../components/CategorySection'
 import LocOpeningHour from '../components/LocOpeningHour'
-import { OrderContextVariable } from './../../GlobalContext/OrderContext'
 import Insta from '../components/Insta'
 
 
@@ -12,7 +11,7 @@ export default function Home() {
 
   return (
     <>
-    <div className="Color_Dark" >
+    <div className="parcha_rang" >
       <CarouselSection/>
     <HeaderSection/>
     <Insta/>

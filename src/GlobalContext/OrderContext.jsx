@@ -5,10 +5,7 @@ export const OrderContextVariable = createContext();
 
 export default function OrderContextProvider({ children }) {
   const [orderDetails, setOrderDetails] = useState(null);
-
-  const updateOrderDetails = (details) => {
-    setOrderDetails(details);
-  };
+  const updateOrderDetails = (details) => {setOrderDetails(details)}
 
   return (
     <OrderContextVariable.Provider value={{ orderDetails, updateOrderDetails }}>

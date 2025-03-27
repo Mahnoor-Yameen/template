@@ -31,7 +31,7 @@ export default function CartItem({ data }) {
             
           {data && data.thumbnail ? (
                     <img
-                      src={data.thumbnail}
+                      src={data?.thumbnail}
                       alt="..."
                       style={{
                         height: '20vh',
@@ -57,26 +57,26 @@ export default function CartItem({ data }) {
           <div className="col-md-8 col-sm-8 col-8 ">
             <div className="card-body">
               <div className="d-flex justify-content-between align-items-center mb-1">
-                <h6 className="card-title">{data.title.length > 20 ? data.title.slice(0, 25) + '...' : data.title}</h6>
+                <h6 className="card-title">{data.title?.length > 20 ? data.title?.slice(0, 25) + '...' : data?.title}</h6>
               </div>
               <div className='d-flex align-items-center justify-content-between'>
-                <span className="badge bg-secondary p-2" style={{ fontSize: "13px" }}>Price:  &#163;{data.sign}</span>
+                <span className="badge bg-secondary p-2" style={{ fontSize: "13px" }}>Price:  &#163;{data?.sign}</span>
                 <FaRegTrashAlt className='mx-3' style={{ cursor: "pointer" }} onClick={() => { cart_dispatch({ type: 'DELETE_PRODUCT', title: data.title }) }} />
               </div>
               {data && !data.thumbnail && (
                 <div>
               <div>
-              <span>Time: {data.selectedSlot}:00 o'clock </span>
+              <span>Time: {data?.selectedSlot}:00 o'clock </span>
               </div>
                 <div>
               {/* <span>Date: {data.selectedDate} </span> */}
-              <span>Date: {data.selectedDate.split('-').reverse().join('-')} </span>
+              <span>Date: {data?.selectedDate?.split('-').reverse().join('-')} </span>
                 </div>
                 </div>
               )}
 
-              <p className='mt-1'>Product Quantity: {data.ProductQuantity}</p>
-              <p>Total Price: {data.ProductQuantity * data.sign}</p>
+              <p className='mt-1'>Product Quantity: {data?.ProductQuantity}</p>
+              <p>Total Price: {data?.ProductQuantity * data?.sign}</p>
 
 
               {/* Quantity Manager */}
@@ -84,7 +84,7 @@ export default function CartItem({ data }) {
               {data && data.thumbnail && (
                 <div className='d-flex justify-content-center my-2 align-items-center '>
                 <button disabled={data.ProductQuantity > 1 ? false : true} className="btn btn-dark border " onClick={decreaseQuantity}>-</button>
-                <span className='mx-3'>{data.ProductQuantity}</span>
+                <span className='mx-3'>{data?.ProductQuantity}</span>
                 <button className=" btn btn-dark border  mx-3" onClick={increaseQuantity}>+</button>
               </div>
               )}

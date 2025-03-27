@@ -10,6 +10,8 @@ import img2 from "./../../IMAGES/ServicesImages/eyelash.jpeg"
 import img3 from "./../../IMAGES/ServicesImages/dressing.jpg"
 import img4 from "./../../IMAGES/ServicesImages/manipedi.jpg"
 import img5 from "./../../IMAGES/ServicesImages/hairtrimming.jpeg"
+import img6 from "./../../IMAGES/HomePage/category1.jpg"
+
 
 
 
@@ -28,17 +30,28 @@ const services = [
         image:img5
     }, {
         Sname:"Eyelash Extension & Brows",
-        type:"Bookings Are Available",
+        type:"Seats Available",
         image:img2
-    }, {
-        Sname:"Mani- Pedi Treatments",
-        type:"Bookings Are Available",
+    }
+    ,
+     {
+        Sname:"Pedicure Treatments",
+        type:"Seats Available",
         image:img4
-    }, {
+    }
+    ,
+     {
+        Sname:"Manicure Treatments",
+        type:"Seats Available",
+        image:img6
+    }
+    , 
+    {
         Sname:"Aesthetic Treatments",
-        type:"Bookings Are Available",
+        type:"Professional skin treatment",
         image:img1
     },
+    
 
 ]
 
@@ -60,29 +73,19 @@ useEffect(() => {
             <div className="container">
 
                 {/* container has 2 DIVS HEADINGS AND CARD */}
-                <div className="text-center my-5">
-                    <h1 style={{fontFamily:"sans-serif", fontWeight:"bold"}}>Current Services</h1>
+                    <h1 className='font-sans font-bold text-center my-5'>Current Services</h1>
                     <hr />
-                </div>
-
 
                 <div className="row" data-aos="fade-up" data-aos-duration="1000">
                  {services.map((value,index)=>
                     <div className="col-md-4 my-2 text-center" key={index} >
                         <Link className='text-decoration-none' to={`/section`}>
-                        <Card style={{backgroundColor:"#ffcd33"}} >
-                            <Card.Body className=''>
-                                <div className=''>
-                                <img src={value.image} alt="" style={{maxHeight:"250px", width:"100%"}} className='img-fluid' />
-
-                                </div>
-                                <div className=''>
-                                   <h2>{value.Sname}</h2>
-
+                        <Card>
+                            <Card.Body className='medium_rang'>
+                                <img src={value.image} alt="" className='img-fluid rounded-3xl w-100 min-h-64 max-h-64' />
+                                   <h3>{value.Sname}</h3>
                                    <p>{value.type}</p>
-                                <span>Tap Here</span> 
-                                </div>
-                                
+                                <span >Bookings Open</span> 
                             </Card.Body>
                         </Card>
                         </Link>

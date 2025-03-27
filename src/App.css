@@ -1,11 +1,35 @@
-.Color_Dark{
-background-color: #ffcd33;
+/* for detailing like UI enhancing */
+.tez_rang{
+background-color: #c9184a;
 }
 
-.Color_Medium{
-    background-color: antiquewhite;
+/* navbar, footer,  cart offcanvas, images inner bg UI,   */
+.medium_rang{
+    background-color: #ffccd5;
 }
 
-.Color_Light{
-    background-color: #ffeb8e;
+/* dropdowns inner,  */
+.halka_rang{
+    background-color: #fff0f3;
 }
+
+/* page backgrounds */
+.parcha_rang{
+    background-color:antiquewhite;
+}
+
+/* -----------------------------------------------------------------------------SIDEBAR */
+/* FULL OFFCANVAS */
+.Admin-icon-hover:hover span{ color:#c9184a}
+
+.Admin-selected-sidebar span{color:#c9184a}
+
+
+
+/* ------------- HALF OFFCAMVAS */
+.Admin-halfOC-icons-white span{
+  color:white}
+.Admin-halfOC-hover:hover span{color:white}
+
+/* --------------------------------------------------ADMIN INDEX */
+.TOGGLE_HOVER_LINE:hover div{ width: 1.75rem;}
